@@ -1,0 +1,24 @@
+<img
+  id="map"
+  src="/castille-1.png"
+  style="width:100%;max-width:1400px;display:block;"
+/>
+
+<script>
+  const img = document.getElementById("map");
+
+  img.addEventListener("click", (e) => {
+    const rect = img.getBoundingClientRect();
+
+    const x =
+      ((e.clientX - rect.left) / rect.width) * img.naturalWidth;
+
+    const y =
+      ((e.clientY - rect.top) / rect.height) * img.naturalHeight;
+
+    console.log({
+      x: Math.round(x),
+      y: Math.round(y),
+    });
+  });
+</script>

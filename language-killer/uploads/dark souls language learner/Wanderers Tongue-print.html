@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Wanderer's Tongue — Print</title>
+<link rel="stylesheet" href="styles.css"/>
+<style>
+  /* === PRINT-READY OVERRIDES === */
+  html, body {
+    background: #050403 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body { padding-bottom: 0 !important; }
+
+  /* Hide things that don't make sense in print */
+  .mobile-cta,
+  nav.nav,
+  .nav,
+  .keeper-typing { display: none !important; }
+
+  /* Disable animations & hover transforms */
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* Force the hero to a single page-friendly height */
+  .hero {
+    min-height: auto !important;
+    padding: 60px 32px 40px !important;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  /* Each marketing section on its own page where reasonable */
+  section.section {
+    padding: 40px 0 !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    page-break-after: always;
+    break-after: page;
+  }
+  /* Some sections are dense; let them break naturally */
+  #quest, #lesson, #dashboard {
+    page-break-inside: auto;
+    break-inside: auto;
+  }
+
+  /* Avoid splitting common card-like elements */
+  .card, .covenant, .pillar, .mech, .scroll, .lesson, .keeper-panel,
+  .quest-preview, .relic-card, .boss-stage, .listen-card, .match-item,
+  .rec-item, .path-card {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* Keep heatmap together */
+  .heatmap { page-break-inside: avoid; break-inside: avoid; }
+
+  /* Better page settings */
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+  /* Hero gets landscape feel */
+  @page :first {
+    size: A4 landscape;
+    margin: 8mm;
+  }
+
+  /* Fix any oversized fixed-position bits */
+  .keeper-typing, .pulse-dot { display: none !important; }
+
+  /* Sticky / fixed -> static */
+  .nav, .mobile-cta { position: static !important; }
+
+  /* Last section should not force a trailing blank page */
+  footer { page-break-before: avoid; page-break-after: avoid; break-after: avoid; }
+  footer { page-break-inside: avoid; break-inside: avoid; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="components.jsx"></script>
+<script type="text/babel" src="sections-1.jsx"></script>
+<script type="text/babel" src="sections-2.jsx"></script>
+
+<script type="text/babel">
+  // Wait for fonts + React render + babel transforms, then auto-print
+  (async () => {
+    try {
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    } catch (e) {}
+    // Wait for app to mount
+    const waitForApp = () => new Promise(res => {
+      const start = Date.now();
+      const t = setInterval(() => {
+        if (document.querySelector("#app") || Date.now() - start > 4000) {
+          clearInterval(t);
+          res();
+        }
+      }, 100);
+    });
+    await waitForApp();
+    // Extra safety delay
+    setTimeout(() => window.print(), 600);
+  })();
+</script>
+</body>
+</html>
